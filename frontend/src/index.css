@@ -1,0 +1,55 @@
+/* Active Tailwind CSS */
+@import "tailwindcss";
+
+/* Charte graphique FreshMix (couleurs relevées sur la maquette Figma).
+   Chaque couleur devient utilisable dans les classes Tailwind :
+   bg-fm-deep, text-fm-leaf, border-fm-pale, bg-fm-lemon, text-fm-orange, bg-fm-cream... */
+@theme {
+  /* Les 6 couleurs de la palette */
+  --color-fm-deep: #234E38;   /* vert profond : titres, boutons principaux */
+  --color-fm-leaf: #5B914C;   /* vert feuille : accents, liens */
+  --color-fm-pale: #CFE2C3;   /* vert pâle : étiquettes, bordures */
+  --color-fm-lemon: #F6D54B;  /* jaune citron : bouton de l'offre */
+  --color-fm-orange: #EB8F3F; /* orange : Juice Lab, boutons des jus */
+  --color-fm-cream: #FAF6E8;  /* crème : fond de page */
+
+  /* Nuances secondaires vues dans la maquette */
+  --color-fm-band: #F6F1E1;   /* bandes beige un peu plus foncées */
+  --color-fm-sand: #F3EEDD;   /* petites étiquettes beige */
+  --color-fm-mint: #E6F2E2;   /* grand cadre vert très clair */
+  --color-fm-peach: #FFDCC4;  /* étiquette "Atelier Pressoir" */
+  --color-fm-lime: #C3EDB0;   /* carré "04" et icône vert clair */
+
+  /* Police de tout le site : Plus Jakarta Sans, et Cairo pour l'arabe */
+  --font-sans: "Plus Jakarta Sans", "Cairo", sans-serif;
+}
+
+body {
+  /* Ivoire : un blanc nettement réchauffé par le crème */
+  background-color: #FBF8EE;
+  color: var(--color-fm-deep);
+}
+
+/* Bandeau d'accueil : crème à gauche -> ivoire au centre -> menthe franche à droite */
+.fm-hero-bg {
+  background: linear-gradient(110deg, #F6EED3 0%, #FBF8EE 42%, #D9EBCF 100%);
+}
+:dir(rtl) .fm-hero-bg,
+[dir="rtl"] .fm-hero-bg {
+  background: linear-gradient(250deg, #F6EED3 0%, #FBF8EE 42%, #D9EBCF 100%);
+}
+
+/* Bandes de section : blanc en haut qui glisse vers la menthe de la charte */
+.fm-band-bg {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2F0DB 100%);
+}
+
+/* Pied de page : ivoire -> menthe soutenue, pour « poser » le bas du site */
+.fm-footer-bg {
+  background: linear-gradient(180deg, #FBF8EE 0%, #D6E9CB 100%);
+}
+
+/* En arabe, on met Cairo en premier (plus lisible pour l'arabe) */
+html[lang="ar"] body {
+  font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+}
